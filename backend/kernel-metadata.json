@@ -1,0 +1,16 @@
+{
+  "id": "jaivikjariwala/audio-reader-backend",
+  "title": "Audio Reader Backend",
+  "code_file": "kaggle_server.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "jaivikjariwala/audio-reader-backend-source"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

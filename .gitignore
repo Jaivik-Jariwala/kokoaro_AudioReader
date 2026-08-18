@@ -1,0 +1,36 @@
+# Python virtual environments
+backend/venv/
+venv/
+ENV/
+env/
+
+# Python caching & build
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Large Model Files (avoid GitHub limit)
+backend/models/
+models/
+
+# Application Uploads & Temp files
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/logs/*
+!backend/logs/.gitkeep
+tmp_b64.txt
+
+# Node / Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+node_modules/
+
+# OS/System files
+.DS_Store
+Thumbs.db

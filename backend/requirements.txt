@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+websockets
+# kokoro-onnx for TTS engine
+kokoro-onnx
+soundfile
+numpy
+python-multipart
+pydantic-settings

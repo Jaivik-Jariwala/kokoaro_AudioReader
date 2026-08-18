@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FAF9F7;
+  --color-brand-bg-alt: #F5F3F1;
+  --color-brand-text: #1A1A1A;
+  --color-brand-text-muted: #57534F;
+  --color-brand-border: #D6D3CE;
+  
+  --color-background-dark: #121212;
+  --color-foreground-dark: #EAEAEA;
+  --color-brand-bg-dark: #1A1A1A;
+}
+
+:root {
+  --background: var(--color-brand-bg);
+  --foreground: var(--color-brand-text);
+  --canvas: var(--color-brand-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-background-dark);
+    --foreground: var(--color-foreground-dark);
+    --canvas: var(--color-background-dark);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Base custom styles for highlights */
+.word-highlight {
+  color: #000000 !important;
+  font-weight: 600;
+  transition: all 0.15s ease-out;
+  background-color: #B3D4FC; /* light blue highlight */
+  padding: 1px 4px;
+  margin: 0 -1px;
+  border-radius: 4px;
+}
+
+/* Focus Mode */
+.paragraph-blur {
+  opacity: 0.4;
+  filter: blur(1px);
+  transform: scale(0.98);
+}
+
+.paragraph-highlight {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .word-highlight {
+    color: #000000 !important;
+    background-color: #38BDF8; /* bright sky blue highlight for dark mode */
+  }
+}
+
+/* Custom utilities for tracking and leading */
+.tracking-reading {
+  letter-spacing: 0.015em;
+}
