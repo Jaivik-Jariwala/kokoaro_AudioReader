@@ -67,7 +67,7 @@ async def run_test(ws_url: str):
             ws_url,
             ping_interval=None,
             open_timeout=10,
-            extra_headers={'ngrok-skip-browser-warning': 'true'},
+            additional_headers={'ngrok-skip-browser-warning': 'true'},
         ) as ws:
             print('[OK ] Connected')
 

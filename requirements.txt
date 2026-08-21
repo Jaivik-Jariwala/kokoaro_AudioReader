@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+websockets
+kokoro-onnx
+soundfile
+numpy
+pydantic-settings
+psutil

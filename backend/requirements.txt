@@ -5,5 +5,5 @@ websockets
 kokoro-onnx
 soundfile
 numpy
-python-multipart
 pydantic-settings
+psutil

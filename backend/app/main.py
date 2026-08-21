@@ -6,6 +6,8 @@ from app.api.routes.websockets import router as websockets_router
 from app.api.routes.config import router as config_router
 from app.api.routes.books import router as books_router
 from app.api.routes.logs import router as logs_router
+from app.core.detailed_logger import log_system_stats
+
 
 log = get_logger(__name__)
 
@@ -29,6 +31,7 @@ app.include_router(logs_router,       prefix='/api/logs',   tags=['Logs'])
 async def on_startup():
     log.info('AI Reader Backend starting up | kaggle_url=%s',
              settings.KAGGLE_NGROK_URL or 'NONE')
+    log_system_stats("STARTUP")
 
 
 @app.on_event('shutdown')
