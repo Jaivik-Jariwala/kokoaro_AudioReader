@@ -349,7 +349,9 @@ export default function ReaderWorkspace() {
   // WEBSOCKET SETUP
   // ============================================================
   useEffect(() => {
-    const wsUrl = "wss://f81f-35-196-84-67.ngrok-free.app/ws/stream-speech";
+    const wsUrl = typeof window !== "undefined"
+      ? `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.hostname}:8000/ws/stream-speech`
+      : "ws://localhost:8000/ws/stream-speech";
     log.info("WS connecting → %s", wsUrl);
     wsRef.current = new WebSocket(wsUrl);
     wsRef.current.binaryType = "blob";
