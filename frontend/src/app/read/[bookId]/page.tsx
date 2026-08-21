@@ -6,6 +6,11 @@ import { AudioPlayerBar } from "@/components/AudioPlayerBar";
 import ePub from "epubjs";
 
 const getApiUrl = (path: string) => {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
+  if (baseUrl) {
+    const cleanBaseUrl = baseUrl.replace(/\/$/, "");
+    return `${cleanBaseUrl}${path}`;
+  }
   if (typeof window !== "undefined") {
     return `http://${window.location.hostname}:8000${path}`;
   }
@@ -349,7 +354,20 @@ export default function ReaderWorkspace() {
   // WEBSOCKET SETUP
   // ============================================================
   useEffect(() => {
-    const wsUrl = "wss://f81f-35-196-84-67.ngrok-free.app/ws/stream-speech";
+    const getWsUrl = () => {
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (baseUrl) {
+        const wsProtocol = baseUrl.startsWith("https") ? "wss:" : "ws:";
+        const host = baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        return `${wsProtocol}//${host}/ws/stream-speech`;
+      }
+      if (typeof window !== "undefined") {
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        return `${protocol}//${window.location.host}/ws/stream-speech`;
+      }
+      return "ws://localhost:8000/ws/stream-speech";
+    };
+    const wsUrl = getWsUrl();
     log.info("WS connecting → %s", wsUrl);
     wsRef.current = new WebSocket(wsUrl);
     wsRef.current.binaryType = "blob";

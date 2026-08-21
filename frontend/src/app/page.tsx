@@ -5,6 +5,11 @@ import { UploadCloud, Book, Play, Search, Bell, User, Server, Loader2 } from "lu
 import { useRouter } from "next/navigation";
 
 const getApiUrl = (path: string) => {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
+  if (baseUrl) {
+    const cleanBaseUrl = baseUrl.replace(/\/$/, "");
+    return `${cleanBaseUrl}${path}`;
+  }
   if (typeof window !== "undefined") {
     return `http://${window.location.hostname}:8000${path}`;
   }
