@@ -192,9 +192,9 @@ export default function ReaderWorkspace() {
     activeParagraphIdRef.current = paragraphId;
 
     const tick = () => {
-      // Add a 120ms offset to compensate for browser/OS audio playback latency,
-      // so the highlight aligns perfectly with what is heard.
-      const idx = findActiveWordIndex(activeTimingsRef.current, audio.currentTime + 0.12);
+      // Add an 80ms offset to compensate for browser/OS audio playback latency,
+      // which matches our new syllable-weighted timings.
+      const idx = findActiveWordIndex(activeTimingsRef.current, audio.currentTime + 0.08);
       if (idx >= 0) {
         const pid         = activeParagraphIdRef.current;
         const globalIdx   = activeTimingsRef.current[idx].index; // ← global word position
