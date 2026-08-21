@@ -2,6 +2,16 @@
 
 A web-based EPUB Audio Reader utilizing the Kokoro TTS (ONNX) engine on the backend and Next.js on the frontend.
 
+## Quick Setup (Windows)
+
+Simply double-click the **`setup.bat`** script in the root directory. It will automatically:
+1. Create the Python virtual environment (`backend/venv`).
+2. Install all Python packages.
+3. Download the Kokoro TTS ONNX model files.
+4. Install all frontend Node.js packages.
+
+Once completed, follow the run instructions below to start the servers.
+
 ## How to Run Locally
 
 ### 1. Run the Backend (FastAPI)
